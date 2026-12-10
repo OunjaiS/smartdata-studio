@@ -7,138 +7,219 @@
   <style>
     :root { --bg:#050b16; --card:#0c1629; --emerald:#3df5b8; --gold:#ffd95a; --txt:#f4f8ff; }
     * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",sans-serif; }
-    body { margin:0; background:var(--bg); color:var(--txt); padding:20px 16px 48px; }
-    .wrap { max-width:540px; margin:0 auto; }
-    h1 { font-size:1.35rem; margin:4px 0; color:var(--gold); }
-    .sub { font-size:.88rem; color:#9db2ce; margin-bottom:16px; }
-    input { width:100%; padding:12px 16px; border-radius:999px; border:1px solid #223656; background:#091223; color:#fff; font-size:1rem; margin-bottom:18px; }
-    .card { background:var(--card); border:1px solid rgba(61,245,184,.35); border-radius:20px; padding:18px; margin-bottom:16px; box-shadow:0 12px 28px rgba(0,0,0,.45); }
-    .card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-    .code-pill { background:rgba(61,245,184,.16); color:var(--emerald); font-weight:800; padding:4px 12px; border-radius:999px; }
-    .cert-pill { font-size:.8rem; color:var(--gold); }
-    h2 { font-size:1.08rem; margin:6px 0 8px; line-height:1.38; }
-    .sci { font-size:.88rem; color:#bfd0e8; line-height:1.5; margin:0 0 12px; }
-    .price-row { font-size:.95rem; margin-bottom:14px; }
-    .price-row strong { color:var(--emerald); font-size:1.15rem; }
-    .msrp { text-decoration:line-through; color:#6e84a3; font-size:.85rem; margin-left:6px; }
+    body { margin:0; background:var(--bg); color:var(--txt); padding:18px 14px 48px; }
+    .wrap { max-width:560px; margin:0 auto; }
+    h1 { font-size:1.32rem; margin:4px 0; color:var(--gold); }
+    .sub { font-size:.86rem; color:#9db2ce; margin-bottom:12px; line-height:1.45; }
+    input { width:100%; padding:12px 16px; border-radius:999px; border:1px solid #223656; background:#091223; color:#fff; font-size:.96rem; margin-bottom:10px; }
+    .filters { display:flex; gap:7px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; scrollbar-width:none; }
+    .filters::-webkit-scrollbar { display:none; }
+    .f-btn { white-space:nowrap; border:1px solid #223656; background:#091223; color:#cbd5e1; padding:7px 12px; border-radius:999px; font-size:.8rem; font-weight:700; cursor:pointer; }
+    .f-btn.active { background:rgba(61,245,184,.18); border-color:var(--emerald); color:var(--emerald); }
+    .card { background:var(--card); border:1px solid rgba(61,245,184,.32); border-radius:20px; padding:15px; margin-bottom:14px; box-shadow:0 12px 28px rgba(0,0,0,.45); }
+    .card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .code-pill { background:rgba(61,245,184,.18); color:var(--emerald); font-weight:800; padding:4px 11px; border-radius:999px; font-size:.86rem; }
+    .cat-pill { background:rgba(56,189,248,.14); color:#7dd3fc; font-weight:700; padding:3px 9px; border-radius:999px; font-size:.75rem; }
+    .feat-pill { background:rgba(251,146,60,.2); color:#fdba74; font-weight:800; padding:3px 9px; border-radius:999px; font-size:.73rem; }
+    .cert-pill { font-size:.76rem; color:var(--gold); }
+    .card-body { display:flex; gap:12px; align-items:flex-start; margin-bottom:10px; }
+    .prod-thumb { width:86px; height:86px; border-radius:13px; object-fit:cover; background:#fff; flex-shrink:0; border:1px solid rgba(255,255,255,.15); }
+    .card-info { min-width:0; flex:1; }
+    h2 { font-size:1.0rem; margin:0 0 6px; line-height:1.36; }
+    .sci { font-size:.84rem; color:#bfd0e8; line-height:1.48; margin:0; }
+    .price-row { font-size:.93rem; margin-bottom:12px; padding-top:8px; border-top:1px solid rgba(255,255,255,.07); }
+    .price-row strong { color:var(--emerald); font-size:1.12rem; }
+    .msrp { text-decoration:line-through; color:#6e84a3; font-size:.84rem; margin-left:6px; }
     .btn-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .btn { text-align:center; text-decoration:none; font-weight:700; padding:12px 10px; border-radius:12px; color:#fff; font-size:.93rem; }
+    .btn { text-align:center; text-decoration:none; font-weight:700; padding:12px 10px; border-radius:12px; color:#fff; font-size:.92rem; }
     .shopee { background:linear-gradient(135deg,#ee4d2d,#ff7337); }
     .lazada { background:linear-gradient(135deg,#0f146d,#1a4cff); }
-    .disc { font-size:.76rem; color:#6d829f; text-align:center; margin-top:24px; }
+    .disc { font-size:.75rem; color:#6d829f; text-align:center; margin-top:22px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>◆ smartdata Lab Picks</h1>
-    <div class="sub">คัดเฉพาะร้าน Official Mall มีมาตรฐาน มอก./อย. และอธิบายกลไกได้ด้วยวิทยาศาสตร์</div>
-    <input id="q" type="search" placeholder="พิมพ์รหัสสินค้า เช่น SD01 หรือชื่อสินค้า..." oninput="filterCards(this.value)">
+    <div class="sub">คัดเฉพาะร้าน Official Mall มีมาตรฐาน มอก./อย. แยก 4 หมวดชัดเจน: <b>BC</b> ผิว/ผม · <b>ET</b> โต๊ะทำงาน/ไอที · <b>HS</b> บ้าน/ปลั๊ก มอก. · <b>EU</b> ของใช้ฉลาดใช้</div>
+    <input id="q" type="search" placeholder="พิมพ์รหัส เช่น BC01, ET01, HS01 หรือพิมพ์ปัญหา เช่น รังแค, ปวดข้อมือ..." oninput="applyFilters()">
+    <div class="filters"><button class="f-btn active" data-p="ALL" onclick="setPillar('ALL', this)">ทั้งหมด (7)</button><button class="f-btn" data-p="BC" onclick="setPillar('BC', this)">🧴 BC ผิว/ผม/ช่องปาก (3)</button><button class="f-btn" data-p="ET" onclick="setPillar('ET', this)">💻 ET โต๊ะทำงาน/ไอที (1)</button><button class="f-btn" data-p="HS" onclick="setPillar('HS', this)">🏠 HS บ้าน/ปลั๊ก มอก. (2)</button><button class="f-btn" data-p="EU" onclick="setPillar('EU', this)">🧊 EU ของใช้ฉลาดใช้ (1)</button></div>
     <div id="list">
-            <article class="card" id="SD02" data-search="sd02 xiaomi smart air purifier (4 compact / series) เครื่องฟอกอากาศอัจฉริยะ mijia smart air purifier (เลือกรุ่น 4 compact ในร้านทางการ)">
+            <article class="card" id="BC01" data-pillar="BC" data-search="bc01 bc 🧴 bc ผิว/ผม/ช่องปาก la roche-posay anthelios uvmune 400 oil control (50ml) กันแดด anthelios uvmune 400 oil control gel-cream spf50+ pa++++ (50 มล.) สารกรองสิทธิบัตร mexoryl 400 ปิดช่องโหว่รังสี ultra-long uva ช่วง 380-400 nm (30% ของรังสียูวีที่ทะลุกระจกได้) เนื้อเจลครีมคุมมัน spf50+ pa++++ สูตรไร้น้ำหอม 50 มล. กันแดด ฝ้า หน้ามัน uvmune400 larocheposay bc01">
               <div class="card-top">
-                <span class="code-pill">#SD02</span>
-                <span class="cert-pill">✓ มี มอก. แท้ • ★ 4.96</span>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <span class="code-pill">#BC01</span>
+                  <span class="cat-pill">🧴 BC ผิว/ผม/ช่องปาก</span>
+                  <span class="feat-pill">🔥 คลิปล่าสุด</span>
+                </div>
+                <span class="cert-pill">✓ เวชสำอางมี อย. • La Roche-Posay Official • ★ 4.93</span>
               </div>
-              <h2>Xiaomi — เครื่องฟอกอากาศอัจฉริยะ Mijia Smart Air Purifier (เลือกรุ่น 4 Compact ในร้านทางการ)</h2>
-              <p class="sci">ไส้กรอง 3-in-1 ประจุไฟฟ้าสถิตดักจับฝุ่นละเอียดระดับ 0.3 ไมครอน ได้ 99.97% พร้อมเซนเซอร์วัดฝุ่น PM2.5 แบบเรียลไทม์ เสียงเงียบโหมดกลางคืน</p>
-              <div class="price-row">ราคา Official Mall <strong>฿3,697</strong> <span class="msrp">฿11,999</span><div style="font-size:.78rem;color:#8fa6c4;margin-top:3px;">ซิงค์ข้อมูลจริง 2026-12-09 · ขายแล้ว 84 ชิ้น</div></div>
-              <div class="btn-grid">
-                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F367703788%2F27958747792&affiliate_id=15307000455&sub_id=SD02-1800-biohub-appliance_220v-" target="_blank" rel="noopener sponsored">🧡 เช็กราคาโปร & สั่งซื้อที่ Shopee Mall (ร้านทางการ)</a>
+              <div class="card-body">
+                <img class="prod-thumb" src="https://cf.shopee.co.th/file/sg-11134201-8258a-mw60gxfjzoxt69" alt="La Roche-Posay กันแดด Anthelios UVMune 400 Oil Control Gel-Cream SPF50+ PA++++ (50 มล.)" loading="lazy">
+                <div class="card-info">
+                  <h2>La Roche-Posay — กันแดด Anthelios UVMune 400 Oil Control Gel-Cream SPF50+ PA++++ (50 มล.)</h2>
+                  <p class="sci">สารกรองสิทธิบัตร Mexoryl 400 ปิดช่องโหว่รังสี Ultra-Long UVA ช่วง 380-400 nm (30% ของรังสียูวีที่ทะลุกระจกได้) เนื้อเจลครีมคุมมัน SPF50+ PA++++ สูตรไร้น้ำหอม 50 มล.</p>
+                </div>
               </div>
-            </article>
-            
-            <article class="card" id="SD03" data-search="sd03 philips sonicare official mall (hx4021/02) แปรงสีฟันไฟฟ้าโซนิค philips sonicare 31,000 ครั้ง/นาที (รุ่นมีสต็อกร้านทางการ hx4021/02)">
-              <div class="card-top">
-                <span class="code-pill">#SD03</span>
-                <span class="cert-pill">✓ Official Mall • ★ 4.94</span>
-              </div>
-              <h2>Philips — แปรงสีฟันไฟฟ้าโซนิค Philips Sonicare 31,000 ครั้ง/นาที (รุ่นมีสต็อกร้านทางการ HX4021/02)</h2>
-              <p class="sci">คลื่นโซนิคความถี่สูง 31,000 ครั้ง/นาที ตีฟองน้ำและยาสีฟันแทรกซอกฟันลึก ขจัดคราบพลัคมากกว่าแปรงสีฟันมือทั่วไปถึง 3 เท่า พร้อมระบบจับเวลา 2 นาที</p>
-              <div class="price-row">ราคา Official Mall <strong>฿1,020</strong> <span class="msrp">฿1,590</span><div style="font-size:.78rem;color:#8fa6c4;margin-top:3px;">ซิงค์ข้อมูลจริง 2026-12-09 · ขายแล้ว 111 ชิ้น</div></div>
-              <div class="btn-grid">
-                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F406521299%2F15030655572&affiliate_id=15307000455&sub_id=SD03-1800-biohub-oral_care-" target="_blank" rel="noopener sponsored">🧡 เช็กราคาโปร & สั่งซื้อที่ Shopee Mall (ร้านทางการ)</a>
-              </div>
-            </article>
-            
-            <article class="card" id="SD04" data-search="sd04 la roche-posay anthelios uvmune 400 oil control (50ml) กันแดด anthelios uvmune 400 oil control gel-cream spf50+ pa++++ (50 มล.)">
-              <div class="card-top">
-                <span class="code-pill">#SD04</span>
-                <span class="cert-pill">✓ มี อย. แท้ • ★ 4.93</span>
-              </div>
-              <h2>La Roche-Posay — กันแดด Anthelios UVMune 400 Oil Control Gel-Cream SPF50+ PA++++ (50 มล.)</h2>
-              <p class="sci">สารกรองสิทธิบัตร Mexoryl 400 ปิดช่องโหว่รังสี Ultra-Long UVA ช่วง 380-400 nm (30% ของรังสียูวีที่ทะลุกระจกได้) เนื้อเจลครีมคุมมัน SPF50+ PA++++ สูตรไร้น้ำหอม 50 มล.</p>
               <div class="price-row">ราคา Official Mall <strong>฿1,305</strong> <span class="msrp">฿1,450</span><div style="font-size:.78rem;color:#8fa6c4;margin-top:3px;">ซิงค์ข้อมูลจริง 2026-12-09 · ขายแล้ว 1,548 ชิ้น</div></div>
               <div class="btn-grid">
-                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F56542501%2F919327370&affiliate_id=15307000455&sub_id=SD04-1800-biohub-skincare-" target="_blank" rel="noopener sponsored">🧡 เช็กราคาโปร & สั่งซื้อที่ Shopee Mall (ร้านทางการ)</a>
+                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F56542501%2F919327370&affiliate_id=15307000455&sub_id=BC01-1800-biohub-BC-" target="_blank" rel="noopener sponsored">🧡 สั่งซื้อของแท้ #BC01 ที่ Shopee Mall</a>
               </div>
             </article>
             
-            <article class="card" id="SD05" data-search="sd05 zojirushi 0.48l official mall (su-ba48) กระบอกน้ำสุญญากาศเก็บความร้อน-เย็น 480 มล. (0.48 ลิตร รุ่นมีสต็อกร้านทางการ su-ba48)">
+            <article class="card" id="ET01" data-pillar="ET" data-search="et01 et 💻 et โต๊ะทำงาน/ไอที logitech lift vertical 57° เมาส์ไร้สายแนวตั้งตามหลักสรีรศาสตร์ lift vertical ergonomic 57° มุมจับมือธรรมชาติ 57° คลายการบิดไขว้ของกระดูกปลายแขน (radius & ulna) ลดแรงกดเส้นเอ็นข้อมือ คลิกเงียบ สลับได้ 3 อุปกรณ์ ถ่าน aa 1 ก้อนใช้ได้นาน 24 เดือน ปวดข้อมือ ออฟฟิศซินโดรม เมาส์แนวตั้ง เมาส์เพื่อสุขภาพ logitech lift et01">
               <div class="card-top">
-                <span class="code-pill">#SD05</span>
-                <span class="cert-pill">✓ Official Mall • ★ 4.95</span>
-              </div>
-              <h2>Zojirushi — กระบอกน้ำสุญญากาศเก็บความร้อน-เย็น 480 มล. (0.48 ลิตร รุ่นมีสต็อกร้านทางการ SU-BA48)</h2>
-              <p class="sci">ผนังสุญญากาศสเตนเลส 2 ชั้นสกัดการถ่ายเทความร้อน 100% ไร้หยดไอน้ำกลั่นตัวเปียกโต๊ะทำงาน ขนาดพกพา 480 มล. มาตรฐานญี่ปุ่น Zojirushi Official Shop</p>
-              <div class="price-row">ราคา Official Mall <strong>฿1,190</strong> <span class="msrp">฿1,700</span><div style="font-size:.78rem;color:#8fa6c4;margin-top:3px;">ซิงค์ข้อมูลจริง 2026-12-09 · ขายแล้ว 43 ชิ้น</div></div>
-              <div class="btn-grid">
-                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F15291141%2F18992892402&affiliate_id=15307000455&sub_id=SD05-1800-biohub-drinkware-" target="_blank" rel="noopener sponsored">🧡 เช็กราคาโปร & สั่งซื้อที่ Shopee Mall (ร้านทางการ)</a>
-              </div>
-            </article>
-            
-            <article class="card" id="SD06" data-search="sd06 logitech lift vertical ergonomic 57° เมาส์ไร้สายแนวตั้งตามหลักสรีรศาสตร์ lift vertical ergonomic 57°">
-              <div class="card-top">
-                <span class="code-pill">#SD06</span>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <span class="code-pill">#ET01</span>
+                  <span class="cat-pill">💻 ET โต๊ะทำงาน/ไอที</span>
+                  <span class="feat-pill">🔥 คลิปล่าสุด</span>
+                </div>
                 <span class="cert-pill">✓ Official Mall • ★ 4.98</span>
               </div>
-              <h2>Logitech — เมาส์ไร้สายแนวตั้งตามหลักสรีรศาสตร์ Lift Vertical Ergonomic 57°</h2>
-              <p class="sci">มุมจับมือธรรมชาติ 57° คลายการบิดไขว้ของกระดูกปลายแขน (Radius & Ulna) ลดแรงกดเส้นเอ็นข้อมือ คลิกเงียบ สลับได้ 3 อุปกรณ์ ถ่าน AA 1 ก้อนใช้ได้นาน 24 เดือน</p>
+              <div class="card-body">
+                <img class="prod-thumb" src="https://cf.shopee.co.th/file/th-11134201-23020-4ynas29auynv5d" alt="Logitech เมาส์ไร้สายแนวตั้งตามหลักสรีรศาสตร์ Lift Vertical Ergonomic 57°" loading="lazy">
+                <div class="card-info">
+                  <h2>Logitech — เมาส์ไร้สายแนวตั้งตามหลักสรีรศาสตร์ Lift Vertical Ergonomic 57°</h2>
+                  <p class="sci">มุมจับมือธรรมชาติ 57° คลายการบิดไขว้ของกระดูกปลายแขน (Radius & Ulna) ลดแรงกดเส้นเอ็นข้อมือ คลิกเงียบ สลับได้ 3 อุปกรณ์ ถ่าน AA 1 ก้อนใช้ได้นาน 24 เดือน</p>
+                </div>
+              </div>
               <div class="price-row">ราคา Official Mall <strong>฿1,790</strong> <div style="font-size:.78rem;color:#8fa6c4;margin-top:3px;">ซิงค์ข้อมูลจริง 2026-12-09 · ขายแล้ว 135 ชิ้น</div></div>
               <div class="btn-grid">
-                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F62824618%2F21069559557&affiliate_id=15307000455&sub_id=SD06-1800-biohub-ergonomics-" target="_blank" rel="noopener sponsored">🧡 เช็กราคาโปร & สั่งซื้อที่ Shopee Mall (ร้านทางการ)</a>
+                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F62824618%2F21069559557&affiliate_id=15307000455&sub_id=ET01-1800-biohub-ET-" target="_blank" rel="noopener sponsored">🧡 สั่งซื้อของแท้ #ET01 ที่ Shopee Mall</a>
               </div>
             </article>
             
-            <article class="card" id="SD07" data-search="sd07 deli มอก. 2432-2555 (2300w) ปลั๊กไฟนิรภัย มอก. 2432-2555 สวิตช์เบรกเกอร์ตัดไฟอัตโนมัติ 2,300w">
+            <article class="card" id="HS01" data-pillar="HS" data-search="hs01 hs 🏠 hs บ้าน/ปลั๊ก มอก. deli มอก. 2432-2555 (2300w) ปลั๊กไฟนิรภัย มอก. 2432-2555 สวิตช์เบรกเกอร์ตัดไฟอัตโนมัติ 2,300w ปลั๊กพ่วงนิรภัยมาตรฐาน มอก. 2432-2555 รางทองแดงยึดแน่นลดการอาร์คไฟ บอดี้ไม่ลามไฟทนความร้อนสูง 750°c พร้อมเบรกเกอร์ตัดไฟเกินอัตโนมัติที่ 2,300w ช่องเสียบห่าง 42 มม. ปลั๊กไฟ ปลั๊กพ่วง มอก ไฟลัดวงจร deli hs01">
               <div class="card-top">
-                <span class="code-pill">#SD07</span>
-                <span class="cert-pill">✓ มี มอก. แท้ • ★ 4.94</span>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <span class="code-pill">#HS01</span>
+                  <span class="cat-pill">🏠 HS บ้าน/ปลั๊ก มอก.</span>
+                  <span class="feat-pill">🔥 คลิปล่าสุด</span>
+                </div>
+                <span class="cert-pill">✓ มอก. 2432-2555 แท้ • ★ 4.94</span>
               </div>
-              <h2>Deli — ปลั๊กไฟนิรภัย มอก. 2432-2555 สวิตช์เบรกเกอร์ตัดไฟอัตโนมัติ 2,300W</h2>
-              <p class="sci">ปลั๊กพ่วงนิรภัยมาตรฐาน มอก. 2432-2555 รางทองแดงยึดแน่นลดการอาร์คไฟ บอดี้ไม่ลามไฟทนความร้อนสูง 750°C พร้อมเบรกเกอร์ตัดไฟเกินอัตโนมัติที่ 2,300W ช่องเสียบห่าง 42 มม.</p>
+              <div class="card-body">
+                <img class="prod-thumb" src="https://cf.shopee.co.th/file/th-11134207-81ztk-mei2yp0ivtaead" alt="Deli ปลั๊กไฟนิรภัย มอก. 2432-2555 สวิตช์เบรกเกอร์ตัดไฟอัตโนมัติ 2,300W" loading="lazy">
+                <div class="card-info">
+                  <h2>Deli — ปลั๊กไฟนิรภัย มอก. 2432-2555 สวิตช์เบรกเกอร์ตัดไฟอัตโนมัติ 2,300W</h2>
+                  <p class="sci">ปลั๊กพ่วงนิรภัยมาตรฐาน มอก. 2432-2555 รางทองแดงยึดแน่นลดการอาร์คไฟ บอดี้ไม่ลามไฟทนความร้อนสูง 750°C พร้อมเบรกเกอร์ตัดไฟเกินอัตโนมัติที่ 2,300W ช่องเสียบห่าง 42 มม.</p>
+                </div>
+              </div>
               <div class="price-row">ราคา Official Mall <strong>฿279</strong> <span class="msrp">฿599</span><div style="font-size:.78rem;color:#8fa6c4;margin-top:3px;">ซิงค์ข้อมูลจริง 2026-12-09 · ขายแล้ว 3,454 ชิ้น</div></div>
               <div class="btn-grid">
-                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F431630907%2F24856931512&affiliate_id=15307000455&sub_id=SD07-1800-biohub-extension_plug-" target="_blank" rel="noopener sponsored">🧡 เช็กราคาโปร & สั่งซื้อที่ Shopee Mall (ร้านทางการ)</a>
+                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F431630907%2F24856931512&affiliate_id=15307000455&sub_id=HS01-1800-biohub-HS-" target="_blank" rel="noopener sponsored">🧡 สั่งซื้อของแท้ #HS01 ที่ Shopee Mall</a>
               </div>
             </article>
             
-            <article class="card" id="SD08" data-search="sd08 vichy dercos anti-dandruff ds (390ml) แชมพูเวชสำอางขจัดรังแค dercos anti-dandruff selenium ds (รีฟีลสุดคุ้ม 390 มล.)">
+            <article class="card" id="BC02" data-pillar="BC" data-search="bc02 bc 🧴 bc ผิว/ผม/ช่องปาก vichy dercos anti-dandruff ds (390ml) แชมพูเวชสำอางขจัดรังแค dercos anti-dandruff selenium ds (รีฟีลสุดคุ้ม 390 มล.) ผสานสาร selenium ds และ salicylic acid ปรับสมดุลไมโครไบโอมตัดวงจรเชื้อราบนหนังศีรษะ ขจัดรังแคที่มองเห็นได้ถึง 100% ตั้งแต่ครั้งแรกที่ใช้ ป้องกันการกลับมาเป็นซ้ำนาน 6 สัปดาห์ ขนาดรีฟีล 390 มล. รังแค คันหนังศีรษะ แชมพูขจัดรังแค vichy dercos bc02">
               <div class="card-top">
-                <span class="code-pill">#SD08</span>
-                <span class="cert-pill">✓ มี อย. แท้ • ★ 4.97</span>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <span class="code-pill">#BC02</span>
+                  <span class="cat-pill">🧴 BC ผิว/ผม/ช่องปาก</span>
+                  <span class="feat-pill">🔥 คลิปล่าสุด</span>
+                </div>
+                <span class="cert-pill">✓ เวชสำอางมี อย. • Vichy Official • ★ 4.97</span>
               </div>
-              <h2>Vichy — แชมพูเวชสำอางขจัดรังแค Dercos Anti-Dandruff Selenium DS (รีฟีลสุดคุ้ม 390 มล.)</h2>
-              <p class="sci">ผสานสาร Selenium DS และ Salicylic Acid ปรับสมดุลไมโครไบโอมตัดวงจรเชื้อราบนหนังศีรษะ ขจัดรังแคที่มองเห็นได้ถึง 100% ตั้งแต่ครั้งแรกที่ใช้ ป้องกันการกลับมาเป็นซ้ำนาน 6 สัปดาห์ ขนาดรีฟีล 390 มล. ลดพลาสติก 72%</p>
+              <div class="card-body">
+                <img class="prod-thumb" src="https://cf.shopee.co.th/file/sg-11134201-825ar-muz6o10zz20z0d" alt="Vichy แชมพูเวชสำอางขจัดรังแค Dercos Anti-Dandruff Selenium DS (รีฟีลสุดคุ้ม 390 มล.)" loading="lazy">
+                <div class="card-info">
+                  <h2>Vichy — แชมพูเวชสำอางขจัดรังแค Dercos Anti-Dandruff Selenium DS (รีฟีลสุดคุ้ม 390 มล.)</h2>
+                  <p class="sci">ผสานสาร Selenium DS และ Salicylic Acid ปรับสมดุลไมโครไบโอมตัดวงจรเชื้อราบนหนังศีรษะ ขจัดรังแคที่มองเห็นได้ถึง 100% ตั้งแต่ครั้งแรกที่ใช้ ป้องกันการกลับมาเป็นซ้ำนาน 6 สัปดาห์ ขนาดรีฟีล 390 มล.</p>
+                </div>
+              </div>
               <div class="price-row">ราคา Official Mall <strong>฿675</strong> <span class="msrp">฿750</span><div style="font-size:.78rem;color:#8fa6c4;margin-top:3px;">ซิงค์ข้อมูลจริง 2026-12-09 · ขายแล้ว 2,744 ชิ้น</div></div>
               <div class="btn-grid">
-                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F56540396%2F27444033012&affiliate_id=15307000455&sub_id=SD08-1800-biohub-cosmetic-" target="_blank" rel="noopener sponsored">🧡 เช็กราคาโปร & สั่งซื้อที่ Shopee Mall (ร้านทางการ)</a>
+                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F56540396%2F27444033012&affiliate_id=15307000455&sub_id=BC02-1800-biohub-BC-" target="_blank" rel="noopener sponsored">🧡 สั่งซื้อของแท้ #BC02 ที่ Shopee Mall</a>
+              </div>
+            </article>
+            
+            <article class="card" id="BC03" data-pillar="BC" data-search="bc03 bc 🧴 bc ผิว/ผม/ช่องปาก philips sonicare official mall (hx4021/02) แปรงสีฟันไฟฟ้าโซนิค philips sonicare 31,000 ครั้ง/นาที (รุ่นร้านทางการ hx4021/02) คลื่นโซนิคความถี่สูง 31,000 ครั้ง/นาที ตีฟองน้ำและยาสีฟันแทรกซอกฟันลึก ขจัดคราบพลัคมากกว่าแปรงสีฟันมือทั่วไปถึง 3 เท่า พร้อมระบบจับเวลา 2 นาที แปรงสีฟันไฟฟ้า หินปูน กลิ่นปาก ซอกฟัน philips sonicare bc03">
+              <div class="card-top">
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <span class="code-pill">#BC03</span>
+                  <span class="cat-pill">🧴 BC ผิว/ผม/ช่องปาก</span>
+                  
+                </div>
+                <span class="cert-pill">✓ Official Mall • ★ 4.94</span>
+              </div>
+              <div class="card-body">
+                <img class="prod-thumb" src="https://cf.shopee.co.th/file/th-11134207-81ztk-mlytpe7o1v5w12" alt="Philips แปรงสีฟันไฟฟ้าโซนิค Philips Sonicare 31,000 ครั้ง/นาที (รุ่นร้านทางการ HX4021/02)" loading="lazy">
+                <div class="card-info">
+                  <h2>Philips — แปรงสีฟันไฟฟ้าโซนิค Philips Sonicare 31,000 ครั้ง/นาที (รุ่นร้านทางการ HX4021/02)</h2>
+                  <p class="sci">คลื่นโซนิคความถี่สูง 31,000 ครั้ง/นาที ตีฟองน้ำและยาสีฟันแทรกซอกฟันลึก ขจัดคราบพลัคมากกว่าแปรงสีฟันมือทั่วไปถึง 3 เท่า พร้อมระบบจับเวลา 2 นาที</p>
+                </div>
+              </div>
+              <div class="price-row">ราคา Official Mall <strong>฿1,020</strong> <span class="msrp">฿1,590</span><div style="font-size:.78rem;color:#8fa6c4;margin-top:3px;">ซิงค์ข้อมูลจริง 2026-12-09 · ขายแล้ว 111 ชิ้น</div></div>
+              <div class="btn-grid">
+                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F406521299%2F15030655572&affiliate_id=15307000455&sub_id=BC03-1800-biohub-BC-" target="_blank" rel="noopener sponsored">🧡 สั่งซื้อของแท้ #BC03 ที่ Shopee Mall</a>
+              </div>
+            </article>
+            
+            <article class="card" id="EU01" data-pillar="EU" data-search="eu01 eu 🧊 eu ของใช้ฉลาดใช้ zojirushi 0.48l official mall (su-ba48) กระบอกน้ำสุญญากาศเก็บความร้อน-เย็น 480 มล. (0.48 ลิตร รุ่นร้านทางการ su-ba48) ผนังสุญญากาศสเตนเลส 2 ชั้นสกัดการถ่ายเทความร้อน 100% ไร้หยดไอน้ำกลั่นตัวเปียกโต๊ะทำงาน ขนาดพกพา 480 มล. มาตรฐานญี่ปุ่น zojirushi official shop กระบอกน้ำเก็บความเย็น แก้วเก็บความเย็น ไอน้ำเกาะแก้ว โต๊ะเปียก zojirushi eu01">
+              <div class="card-top">
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <span class="code-pill">#EU01</span>
+                  <span class="cat-pill">🧊 EU ของใช้ฉลาดใช้</span>
+                  
+                </div>
+                <span class="cert-pill">✓ Official Mall • ★ 4.95</span>
+              </div>
+              <div class="card-body">
+                <img class="prod-thumb" src="https://cf.shopee.co.th/file/th-11134207-81ztm-monwpoyzycqq3e" alt="Zojirushi กระบอกน้ำสุญญากาศเก็บความร้อน-เย็น 480 มล. (0.48 ลิตร รุ่นร้านทางการ SU-BA48)" loading="lazy">
+                <div class="card-info">
+                  <h2>Zojirushi — กระบอกน้ำสุญญากาศเก็บความร้อน-เย็น 480 มล. (0.48 ลิตร รุ่นร้านทางการ SU-BA48)</h2>
+                  <p class="sci">ผนังสุญญากาศสเตนเลส 2 ชั้นสกัดการถ่ายเทความร้อน 100% ไร้หยดไอน้ำกลั่นตัวเปียกโต๊ะทำงาน ขนาดพกพา 480 มล. มาตรฐานญี่ปุ่น Zojirushi Official Shop</p>
+                </div>
+              </div>
+              <div class="price-row">ราคา Official Mall <strong>฿1,190</strong> <span class="msrp">฿1,700</span><div style="font-size:.78rem;color:#8fa6c4;margin-top:3px;">ซิงค์ข้อมูลจริง 2026-12-09 · ขายแล้ว 43 ชิ้น</div></div>
+              <div class="btn-grid">
+                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F15291141%2F18992892402&affiliate_id=15307000455&sub_id=EU01-1800-biohub-EU-" target="_blank" rel="noopener sponsored">🧡 สั่งซื้อของแท้ #EU01 ที่ Shopee Mall</a>
+              </div>
+            </article>
+            
+            <article class="card" id="HS02" data-pillar="HS" data-search="hs02 hs 🏠 hs บ้าน/ปลั๊ก มอก. xiaomi smart air purifier (4 compact / series) เครื่องฟอกอากาศอัจฉริยะ mijia smart air purifier (เลือกรุ่น 4 compact ในร้านทางการ) ไส้กรอง 3-in-1 ประจุไฟฟ้าสถิตดักจับฝุ่นละเอียดระดับ 0.3 ไมครอน ได้ 99.97% พร้อมเซนเซอร์วัดฝุ่น pm2.5 แบบเรียลไทม์ เสียงเงียบโหมดกลางคืน เครื่องฟอกอากาศ ฝุ่น pm2.5 ภูมิแพ้ คัดจมูก xiaomi hs02">
+              <div class="card-top">
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <span class="code-pill">#HS02</span>
+                  <span class="cat-pill">🏠 HS บ้าน/ปลั๊ก มอก.</span>
+                  
+                </div>
+                <span class="cert-pill">✓ มี มอก. • ประกันศูนย์ไทย • ★ 4.96</span>
+              </div>
+              <div class="card-body">
+                <img class="prod-thumb" src="https://cf.shopee.co.th/file/th-11134207-81ztf-mtew45kkipz776" alt="Xiaomi เครื่องฟอกอากาศอัจฉริยะ Mijia Smart Air Purifier (เลือกรุ่น 4 Compact ในร้านทางการ)" loading="lazy">
+                <div class="card-info">
+                  <h2>Xiaomi — เครื่องฟอกอากาศอัจฉริยะ Mijia Smart Air Purifier (เลือกรุ่น 4 Compact ในร้านทางการ)</h2>
+                  <p class="sci">ไส้กรอง 3-in-1 ประจุไฟฟ้าสถิตดักจับฝุ่นละเอียดระดับ 0.3 ไมครอน ได้ 99.97% พร้อมเซนเซอร์วัดฝุ่น PM2.5 แบบเรียลไทม์ เสียงเงียบโหมดกลางคืน</p>
+                </div>
+              </div>
+              <div class="price-row">ราคา Official Mall <strong>฿3,697</strong> <span class="msrp">฿11,999</span><div style="font-size:.78rem;color:#8fa6c4;margin-top:3px;">ซิงค์ข้อมูลจริง 2026-12-09 · ขายแล้ว 84 ชิ้น</div></div>
+              <div class="btn-grid">
+                <a class="btn shopee" style="grid-column:1 / -1;" href="https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F367703788%2F27958747792&affiliate_id=15307000455&sub_id=HS02-1800-biohub-HS-" target="_blank" rel="noopener sponsored">🧡 สั่งซื้อของแท้ #HS02 ที่ Shopee Mall</a>
               </div>
             </article>
             </div>
     <div class="disc">หมายเหตุ: ลิงก์ด้านบนเป็นลิงก์ร้านค้าทางการ (Affiliate) ที่ผู้ซื้อได้ราคาโปรโมชันปกติโดยไม่มีค่าใช้จ่ายเพิ่ม</div>
   </div>
   <script>
-    function filterCards(v) {
-      const q = v.trim().toLowerCase().replace('#','');
+    let CUR_PILLAR = 'ALL';
+    function setPillar(p, btn) {
+      CUR_PILLAR = p;
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('active', b === btn));
+      applyFilters();
+    }
+    function applyFilters() {
+      const q = (document.getElementById('q').value || '').trim().toLowerCase().replace('#','');
       document.querySelectorAll('.card').forEach(el => {
         if (!el.dataset.search) return;
-        el.style.display = (!q || el.dataset.search.includes(q)) ? '' : 'none';
+        const pOk = (CUR_PILLAR === 'ALL' || el.dataset.pillar === CUR_PILLAR);
+        const qOk = (!q || el.dataset.search.includes(q));
+        el.style.display = (pOk && qOk) ? '' : 'none';
       });
     }
     if (location.hash) {
-      const code = location.hash.replace('#','');
+      const code = decodeURIComponent(location.hash.replace('#','')).trim();
       document.getElementById('q').value = code;
-      filterCards(code);
+      applyFilters();
     }
   </script>
 </body>
